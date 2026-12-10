@@ -10,3 +10,13 @@ services:
       - DATA_FILE=/app/data/links.log
     ports: 
       - "8812:8812"
+
+  bytown-web1-12:
+    image: ubuntu:22.04
+    container_name: bytown-web1-12
+    command: ["sleep", "infinity"]
+
+  bytown-web2-12:
+    image: ubuntu:22.04
+    container_name: bytown-web2-12
+    command: ["sleep", "infinity"]

@@ -74,6 +74,9 @@
 
   handlers:
     - name: Restart linkwatch
-      ansible.builtin.shell:
-        cmd: pkill -f server.py; nohup python3 server.py > linkwatch.out 2>&1 &
-        chdir: "{{ app_dir }}"
+      ansible.builtin.shell: 
+       cmd: |
+        kill "$(cat {{ app_dir }}/linkwatch.pid)" 2>/dev/null || true
+        nohup python3 {{ app_dir }}/server.py > {{ app_dir }}/linkwatch.out 2>&1 &
+        echo $! > {{ app_dir }}/linkwatch.pid  
+       chdir: "{{ app_dir }}"

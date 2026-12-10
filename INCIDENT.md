@@ -41,11 +41,11 @@ Prevent: Document the steps to check before running Anisible in README.md
 
 
 
-##Fault 7: short title
-Symptom: what you saw (error message, wrong output, or what you noticed when reading)
-Cause: why it happens, in your own words
-Fix: what you changed, and in which file
-Prevent: one thing the team could do so it does not return
+##Fault 7: Handler crash Anisible playbook
+Symptom: Error output "failed =1" on both container and "msg": "non-zero return code" with "rc": -15
+Cause: pkill terminate the shell command because the shell also contain "server.py" inside its command text
+Fix: Rewrite the code to kill the process based ID not its name, and in "site.yml" file
+Prevent: Setup CI pipeline
 
 
 
