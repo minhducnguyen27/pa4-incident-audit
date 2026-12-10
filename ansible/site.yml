@@ -1,4 +1,21 @@
 ---
+- name: Bootstrap Python and gather facts
+  hosts: web
+  gather_facts: false
+  tasks:
+    - name: Install Python if missing
+      ansible.builtin.raw: |
+        if command -v python3 >/dev/null 2>&1; then
+          echo "ALREADY_INSTALLED"
+        else
+          apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3
+        fi
+      register: py_install
+      changed_when: "'ALREADY_INSTALLED' not in py_install.stdout"
+
+    - name: Gather facts
+      ansible.builtin.setup:
+      
 - name: Deploy linkwatch to the web servers
   hosts: web
   tasks:
