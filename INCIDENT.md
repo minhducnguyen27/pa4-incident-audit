@@ -49,8 +49,8 @@ Prevent: Setup CI pipeline
 
 
 
-##Fault 8: short title
-Symptom: what you saw (error message, wrong output, or what you noticed when reading)
-Cause: why it happens, in your own words
-Fix: what you changed, and in which file
-Prevent: one thing the team could do so it does not return
+##Fault 8: CI pipeline false negative 
+Symptom: The file is broken, but the CI pipeline still let it pass
+Cause: This code "pytest -q || true " will make all results pass due to "|| true"
+Fix: Delete "|| true" in file ci.yml
+Prevent: Requiring pull requests with passing CI status checks and code review before changes can merge into
